@@ -5,7 +5,7 @@ export const usersRouter = express.Router();
 
 usersRouter.get('/', UsersController.getAllUsers)
 usersRouter.get('/:id', UsersController.getUser);
-usersRouter.post('/', (req, res) => {});
+usersRouter.post('/', UsersController.createUser);
 usersRouter.delete('/:id', (req, res) => {});
 usersRouter.put('/:id', (req, res) => {});
 

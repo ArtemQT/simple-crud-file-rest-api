@@ -1,5 +1,5 @@
-import {UsersModel} from "../models/usersModel.js";
-
+import {UsersModel as usersModel, UsersModel} from "../models/usersModel.js";
+import {v4 as uuidv4} from "uuid";
 
 export default class UsersController {
 
@@ -23,5 +23,25 @@ export default class UsersController {
 			res.status(500).json(err);
 		}
 
+	}
+
+	static async createUser(req, res) {
+		try {
+			const { userName, userEmail } = req.body;
+
+			const user = {
+				id: uuidv4(),
+				userName,
+				userEmail
+			}
+
+			await usersModel.createUser(user);
+
+			res
+				.status(201)
+				.json({message: `Successfully created user with user name ${userName}`});
+ 		} catch (err) {
+			res.status(500).json(err);
+		}
 	}
 }

@@ -26,4 +26,14 @@ export class UsersModel {
 			throw err;
 		}
 	}
+
+	static async createUser(user) {
+		try {
+			const users = await FileHelper.readFromFile(this.filePath);
+			users.push(user);
+			await FileHelper.writeToFile(this.filePath, users);
+		} catch (err) {
+			throw err;
+		}
+	}
 }
