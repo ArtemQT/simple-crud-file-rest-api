@@ -21,7 +21,7 @@ export class UsersModel {
 	static async getUserById(id) {
 		try {
 			const users = await FileHelper.readFromFile(this.filePath);
-			return users.find(user => user.id === +id);
+			return users.find(user => user.id === id);
 		} catch (err) {
 			throw err;
 		}
@@ -42,6 +42,17 @@ export class UsersModel {
 			const users = await FileHelper.readFromFile(this.filePath);
 			const newUsersList = users.filter(user => user.id !== id);
 			await FileHelper.writeToFile(this.filePath, newUsersList);
+		} catch (err) {
+			throw err;
+		}
+	}
+
+	static async changeUser(user, id) {
+		try {
+			const users = await FileHelper.readFromFile(this.filePath);
+			const index = users.findIndex(user => user.id === id);
+			users[index] = user;
+			await FileHelper.writeToFile(this.filePath, users);
 		} catch (err) {
 			throw err;
 		}

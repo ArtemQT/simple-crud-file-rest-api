@@ -49,13 +49,38 @@ export default class UsersController {
 		try {
 			const {id} = req.params;
 
-			const candidate = UsersModel.getUserById(id);
+			const candidate = await UsersModel.getUserById(id);
 			if (!candidate) {
 				res.status(404).json({message: 'No user with this id'});
 			}
 
 			await usersModel.deleteUser(id);
 			res.status(200).json({message: `Successfully deleted user with id ${id}`});
+		} catch (err) {
+			res.status(500).json(err);
+		}
+	}
+
+	static async changeUser(req, res) {
+		try {
+			const {id} = req.params;
+
+			const candidate = UsersModel.getUserById(id);
+			if (!candidate) {
+				res.status(404).json({message: 'No user with this id'});
+			}
+
+			const { userName, userEmail } = req.body;
+
+			const user = {
+				id: candidate.id,
+				userName: candidate.userName || userName,
+				userEmail: candidate.userEmail || userEmail,
+			}
+
+			await UsersModel.changeUser(user, id);
+
+			res.status(200).json({message: `Successfully changed user with id ${id}`});
 		} catch (err) {
 			res.status(500).json(err);
 		}

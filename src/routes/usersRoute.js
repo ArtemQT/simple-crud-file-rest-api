@@ -7,7 +7,7 @@ usersRouter.get('/', UsersController.getAllUsers)
 usersRouter.get('/:id', UsersController.getUser);
 usersRouter.post('/', UsersController.createUser);
 usersRouter.delete('/:id', UsersController.deleteUser);
-usersRouter.put('/:id', (req, res) => {});
+usersRouter.put('/:id', UsersController.changeUser);
 
 
 
