@@ -36,4 +36,15 @@ export class UsersModel {
 			throw err;
 		}
 	}
+
+	static async deleteUser(id) {
+		try {
+			const users = await FileHelper.readFromFile(this.filePath);
+			const newUsersList = users.filter(user => user.id !== id);
+			await FileHelper.writeToFile(this.filePath, newUsersList);
+		} catch (err) {
+			throw err;
+		}
+	}
+
 }
