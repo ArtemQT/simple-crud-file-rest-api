@@ -12,8 +12,16 @@ export class UsersModel {
 
 	static async getAllUsers() {
 		try {
-			const usersString = await FileHelper.readFromFile(this.filePath);
-			return JSON.parse(usersString);
+			return await FileHelper.readFromFile(this.filePath);
+		} catch (err) {
+			throw err;
+		}
+	}
+
+	static async getUserById(id) {
+		try {
+			const users = await FileHelper.readFromFile(this.filePath);
+			return users.find(user => user.id === +id);
 		} catch (err) {
 			throw err;
 		}

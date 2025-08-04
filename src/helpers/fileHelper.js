@@ -4,10 +4,11 @@ import path from 'path';
 export class FileHelper {
 
 	static async readFromFile(filePath) {
-		return await fs.readFile(filePath, 'utf8');
+		const users = await fs.readFile(filePath, 'utf8');
+		return JSON.parse(users);
 	}
 
 	static async writeToFile(filePath, data) {
-		return await fs.writeFile(filePath, data);
+		return await fs.writeFile(filePath, JSON.stringify(data));
 	}
 }
