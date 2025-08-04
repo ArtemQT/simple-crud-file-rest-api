@@ -1,0 +1,22 @@
+[
+  {
+    "userEmail": "artem@example.com",
+    "userName": "Artem"
+  },
+  {
+    "userEmail": "egor@example.com",
+    "userName": "Egor"
+  },
+  {
+    "userEmail": "arsen@example.com",
+    "userName": "Arsen"
+  },
+  {
+    "userEmail": "misha@example.com",
+    "userName": "Misha"
+  },
+  {
+    "userEmail": "ivan@example.com",
+    "userName": "Ivan"
+  }
+]
