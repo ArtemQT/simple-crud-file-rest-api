@@ -65,7 +65,7 @@ export default class UsersController {
 		try {
 			const {id} = req.params;
 
-			const candidate = UsersModel.getUserById(id);
+			const candidate = await UsersModel.getUserById(id);
 			if (!candidate) {
 				res.status(404).json({message: 'No user with this id'});
 			}
@@ -74,8 +74,8 @@ export default class UsersController {
 
 			const user = {
 				id: candidate.id,
-				userName: candidate.userName || userName,
-				userEmail: candidate.userEmail || userEmail,
+				userName: userName || candidate.userName,
+				userEmail: userEmail || candidate.userEmail,
 			}
 
 			await UsersModel.changeUser(user, id);
